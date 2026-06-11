@@ -1,0 +1,48 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}New Author{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h2>New Author</h2>
+        <p class="section-note">Add an author first, then you can assign books to them.</p>
+    </div>
+
+    <div class="card-actions">
+        <a class="btn btn-secondary" href="{% url 'author_list' %}">All Authors</a>
+        <a class="btn" href="{% url 'add_book' %}">New Book</a>
+    </div>
+</div>
+
+<form method="post" class="book-form">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+        <div class="error-box">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    <div class="form-group">
+        <label for="{{ form.name.id_for_label }}">{{ form.name.label }}:</label>
+        {{ form.name }}
+        {% if form.name.errors %}
+            <div class="error-text">{{ form.name.errors }}</div>
+        {% endif %}
+    </div>
+
+    <div class="form-group">
+        <label for="{{ form.birth_date.id_for_label }}">{{ form.birth_date.label }}:</label>
+        {{ form.birth_date }}
+        {% if form.birth_date.errors %}
+            <div class="error-text">{{ form.birth_date.errors }}</div>
+        {% endif %}
+    </div>
+
+    <div class="card-actions">
+        <button type="submit" class="btn">Save Author</button>
+        <a class="btn btn-secondary" href="{% url 'author_list' %}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

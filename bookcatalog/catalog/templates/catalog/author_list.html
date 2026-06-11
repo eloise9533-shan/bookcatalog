@@ -1,0 +1,28 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}Authors{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h2>Authors</h2>
+        <p class="section-note">Keep a separate list of authors so books can be linked cleanly in the catalog.</p>
+    </div>
+
+    <div class="card-actions">
+        <a class="btn" href="{% url 'add_author' %}">New Author</a>
+    </div>
+</div>
+
+<div class="simple-grid">
+    {% for author in authors %}
+        <div class="info-card">
+            <h3>{{ author.name }}</h3>
+            <p><strong>Born:</strong> {{ author.birth_date|date:"d.m.Y" }}</p>
+            <p><strong>Books:</strong> {{ author.book_count }}</p>
+        </div>
+    {% empty %}
+        <p>No authors added yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

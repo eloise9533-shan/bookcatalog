@@ -1,0 +1,40 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}New Category{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h2>New Category</h2>
+        <p class="section-note">Categories help keep the catalog structured and easy to browse.</p>
+    </div>
+
+    <div class="card-actions">
+        <a class="btn btn-secondary" href="{% url 'category_list' %}">All Categories</a>
+        <a class="btn" href="{% url 'add_book' %}">New Book</a>
+    </div>
+</div>
+
+<form method="post" class="book-form">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+        <div class="error-box">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    <div class="form-group">
+        <label for="{{ form.name.id_for_label }}">{{ form.name.label }}:</label>
+        {{ form.name }}
+        {% if form.name.errors %}
+            <div class="error-text">{{ form.name.errors }}</div>
+        {% endif %}
+    </div>
+
+    <div class="card-actions">
+        <button type="submit" class="btn">Save Category</button>
+        <a class="btn btn-secondary" href="{% url 'category_list' %}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

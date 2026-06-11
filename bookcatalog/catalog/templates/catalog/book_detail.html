@@ -1,0 +1,46 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+<h2>{{ book.title }}</h2>
+
+<div class="detail-box">
+    {% if book.cover %}
+        <img src="{{ book.cover.url }}" alt="{{ book.title }}" class="book-cover-large">
+    {% endif %}
+
+    <p><strong>Author:</strong> {{ book.author.name }}</p>
+    <p><strong>Price:</strong> {{ book.price }}</p>
+    <p><strong>Published:</strong> {{ book.publish_date|date:"d.m.Y" }}</p>
+    <p><strong>Available:</strong> {% if book.is_available %}Yes{% else %}No{% endif %}</p>
+    <p><strong>Level:</strong> {{ book.get_level_display }}</p>
+
+    <div class="detail-section">
+        <strong>Categories:</strong>
+        <div class="tag-list">
+            {% for category in book.categories.all %}
+                <span class="tag">{{ category.name }}</span>
+            {% empty %}
+                <span class="tag muted-tag">Unsorted</span>
+            {% endfor %}
+        </div>
+    </div>
+
+    {% if detail %}
+        <hr>
+        <p><strong>ISBN:</strong> {{ detail.isbn }}</p>
+        <p><strong>Pages:</strong> {{ detail.pages }}</p>
+        <p><strong>Summary:</strong> {{ detail.summary }}</p>
+    {% else %}
+        <hr>
+        <p>No extra details yet.</p>
+    {% endif %}
+
+    <div class="card-actions top-gap">
+        <a class="btn" href="{% url 'book_list' %}">Back</a>
+        <a class="btn btn-secondary" href="{% url 'edit_book' book.id %}">Edit</a>
+        <a class="btn btn-danger" href="{% url 'delete_book' book.id %}">Delete</a>
+    </div>
+</div>
+{% endblock %}

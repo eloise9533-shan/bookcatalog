@@ -1,0 +1,416 @@
+/* 全局基础样式 */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f5fbf4, #e8eef7);
+    color: #1f3537;
+    line-height: 1.6;
+}
+
+/* 主页面主容器 */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 0;
+}
+
+/* 标题 */
+h1 {
+    font-size: 28px;
+}
+
+h2 {
+    font-size: 32px;
+    margin-bottom: 18px;
+    color: #206eea;
+}
+
+h3 {
+    font-size: 20px;
+    margin-top: 0;
+    color: #0839a4;
+}
+
+/* 导航栏 */
+.navbar {
+    background-color: #1e3a8a;
+    padding: 16px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 导航栏内容 */
+.nav-content {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    gap: 20px;
+}
+
+/* 导航栏logo */
+.logo {
+    color: white;
+    margin: 0;
+    font-size: 24px;
+}
+
+/* 导航栏链接 */
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* 导航链接文字 */
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* 导航栏链接鼠标悬停 */
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+/* 首页大白卡片 */
+.hero {
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    margin-top: 20px;
+}
+
+/* 页面标题区布局 */
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* 页面标题区文字 */
+.section-note {
+    margin-top: 0;
+    margin-bottom: 0;
+    max-width: 760px;
+    color: #2375e8;
+}
+
+/*首页统计卡片网格 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+}
+
+/* 统计卡片 */
+.stats-card {
+    background: #dbeafe;
+    border-left: 6px solid #2563eb;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* 统计卡片文字 */
+.stats-card p {
+    margin: 0;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* 图书卡片网格 */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* 作者、分类卡片网格 */
+.simple-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* 作者、分类卡片 */
+.info-card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 图书卡片 */
+.book-card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 图书卡片上的封面 */
+.book-cover {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+}
+
+/* 图书详情页封面-大 */
+.book-cover-large {
+    width: min(360px, 100%);
+    height: 600px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+}
+
+/* 新增/编辑图书卡片上的封面-预览 */
+.book-cover-preview {
+    width: min(180px, 100%);
+    height: 240px;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+}
+
+/* 卡片鼠标悬停 */
+.book-card:hover,
+.info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* 图书详情页-详情框的背景 */
+.detail-box {
+    background: rgb(255, 255, 255);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    margin-top: 20px;
+}
+
+/* 详情页内部区块 */
+.detail-section {
+    margin-top: 16px;
+}
+
+/* 图书编辑页-表单背景 */
+.book-form {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    margin-top: 20px;
+}
+
+/* 图书编辑页-表单分隔横线 */
+.book-form hr {
+    border: 0;
+    border-top: 1px solid #e2e8f0;
+    margin: 28px 0;
+}
+
+/* 每个表单项外层 */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* 表单标签 */
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #164e9c;
+}
+
+/* 表单输入框 */
+.book-form input[type="text"],
+.book-form input[type="file"],
+.book-form input[type="number"],
+.book-form input[type="date"],
+.book-form select,
+.book-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 14px;
+    background: #ffffff;
+}
+
+/* 表单输入框聚焦（点击某个输入框时） */
+.book-form input[type="text"]:focus,
+.book-form input[type="file"]:focus,
+.book-form input[type="number"]:focus,
+.book-form input[type="date"]:focus,
+.book-form select:focus,
+.book-form textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* 图书编辑页-单个复选框（is_available） */
+.single-checkbox {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+}
+
+.single-checkbox input[type="checkbox"] {
+    width: auto;
+    transform: scale(1.1);
+}
+
+/* 图书编辑页-多个复选框（categories） */
+.checkbox-group {
+    display: grid;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.checkbox-group div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: auto;
+}
+
+/* 图书编辑页-错误提示 */
+.error-text {
+    margin-top: 8px;
+    color: #b91c1c;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.error-box {
+    margin-bottom: 16px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    font-weight: bold;
+}
+
+/* 单个标签列表 */
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    margin-bottom: 14px;
+}
+
+/* 单个标签字体颜色 */
+.tag {
+    display: inline-block;
+    background: #ffe0e5;
+    color: #1d4ed8;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* 单个标签字体颜色-没有分类时 */
+.muted-tag {
+    background: #e5e7eb;
+    color: #475569;
+}
+
+/* 多个按钮区域容器 */
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+/* 通用顶部间距 */
+.top-gap {
+    margin-top: 20px;
+}
+
+/* 全站通用蓝色按钮和所有按钮字体颜色 */
+.btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+/* 通用按钮悬停效果 */
+.btn:hover {
+    background: #7067f3;
+    transform: translateY(-1px);
+}
+
+/* 删除按钮  */
+.btn-danger {
+    background: #dc2626;
+}
+
+/* 删除按钮悬停效果 */
+.btn-danger:hover {
+    background: #f520a7;
+}
+
+/* 次要按钮 */
+.btn-secondary {
+    background: #0db3eb;
+}
+
+/* 次要按钮悬停效果 */
+.btn-secondary:hover {
+    background: #05d7d4;
+}
+
+/* 响应式设计，屏幕小的时候使用这些规则 */
+@media (max-width: 768px) {
+    .nav-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero,
+    .book-form,
+    .detail-box,
+    .book-card,
+    .info-card {
+        padding: 18px;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+
+    .container {
+        width: 92%;
+    }
+}

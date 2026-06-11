@@ -1,0 +1,27 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}Categories{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h2>Categories</h2>
+        <p class="section-note">Organize books into reusable categories and show how many items belong to each one.</p>
+    </div>
+
+    <div class="card-actions">
+        <a class="btn" href="{% url 'add_category' %}">New Category</a>
+    </div>
+</div>
+
+<div class="simple-grid">
+    {% for category in categories %}
+        <div class="info-card">
+            <h3>{{ category.name }}</h3>
+            <p><strong>Books:</strong> {{ category.book_count }}</p>
+        </div>
+    {% empty %}
+        <p>No categories added yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Library{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'catalog/style.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-content">
+            <h1 class="logo">My Library</h1>
+            <nav class="nav-links">
+                <a href="{% url 'home' %}">Overview</a>
+                <a href="{% url 'book_list' %}">Books</a>
+                <a href="{% url 'author_list' %}">Authors</a>
+                <a href="{% url 'category_list' %}">Categories</a>
+                <a href="{% url 'add_book' %}">New Book</a>
+                <a href="/admin/">Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

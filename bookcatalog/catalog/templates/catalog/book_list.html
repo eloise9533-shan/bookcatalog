@@ -1,0 +1,46 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}Boo1ks{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h2>Books</h2>
+        <p class="section-note">Browse the full catalog, open details, edit entries, or remove books you no longer need.</p>
+    </div>
+
+    <div class="card-actions">
+        <a class="btn" href="{% url 'add_book' %}">New Book</a>
+    </div>
+</div>
+
+<div class="card-grid">
+    {% for book in books %}
+        <div class="book-card">
+            {% if book.cover %}
+                <img src="{{ book.cover.url }}" alt="{{ book.title }}" class="book-cover">
+            {% endif %}
+            <h3>{{ book.title }}</h3>
+            <p><strong>Author:</strong> {{ book.author.name }}</p>
+            <p><strong>Price:</strong> {{ book.price }}</p>
+            <p><strong>Published:</strong> {{ book.publish_date|date:"d.m.Y" }}</p>
+
+            <div class="tag-list">
+                {% for category in book.categories.all %}
+                    <span class="tag">{{ category.name }}</span>
+                {% empty %}
+                    <span class="tag muted-tag">Unsorted</span>
+                {% endfor %}
+            </div>
+
+            <div class="card-actions">
+                <a class="btn" href="{% url 'book_detail' book.id %}">Open</a>
+                <a class="btn btn-secondary" href="{% url 'edit_book' book.id %}">Edit</a>
+                <a class="btn btn-danger" href="{% url 'delete_book' book.id %}">Delete</a>
+            </div>
+        </div>
+    {% empty %}
+        <p>No books added yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

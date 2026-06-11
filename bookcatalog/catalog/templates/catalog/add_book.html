@@ -1,0 +1,156 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h2>{{ page_title }}</h2>
+        <p class="section-note">Fill in the main book data and the extra detail section below.</p>
+    </div>
+
+    <div class="card-actions">
+        <a class="btn btn-secondary" href="{% url 'add_author' %}">New Author</a>
+        <a class="btn btn-secondary" href="{% url 'add_category' %}">New Category</a>
+        <a class="btn" href="{% url 'book_list' %}">All Books</a>
+    </div>
+</div>
+
+<form method="post" class="book-form" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {% if book_form.non_field_errors %}
+        <div class="error-box">
+            {{ book_form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    {% if detail_form.non_field_errors %}
+        <div class="error-box">
+            {{ detail_form.non_field_errors }}
+        </div>
+    {% endif %}
+    
+    <!-- 图书信息表单 -->
+    <h3>Book Info</h3>
+    
+    <!-- title -->
+    <div class="form-group">
+        <label for="{{ book_form.title.id_for_label }}">{{ book_form.title.label }}:</label>
+        {{ book_form.title }}
+        {% if book_form.title.errors %}
+            <div class="error-text">{{ book_form.title.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <!-- cover -->
+    <div class="form-group">
+        <label for="{{ book_form.cover.id_for_label }}">{{ book_form.cover.label }}:</label>
+        {{ book_form.cover }}
+        {% if book_form.cover.errors %}
+            <div class="error-text">{{ book_form.cover.errors }}</div>
+        {% endif %}
+        {% if book and book.cover %}
+            <div class="top-gap">
+                <img src="{{ book.cover.url }}" alt="{{ book.title }}" class="book-cover-preview">
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- price -->
+    <div class="form-group">
+        <label for="{{ book_form.price.id_for_label }}">{{ book_form.price.label }}:</label>
+        {{ book_form.price }}
+        {% if book_form.price.errors %}
+            <div class="error-text">{{ book_form.price.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <!-- publish_date -->
+    <div class="form-group">
+        <label for="{{ book_form.publish_date.id_for_label }}">{{ book_form.publish_date.label }}:</label>
+        {{ book_form.publish_date }}
+        {% if book_form.publish_date.errors %}
+            <div class="error-text">{{ book_form.publish_date.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <!-- is_available -->
+    <div class="form-group">
+        <label>{{ book_form.is_available.label }}:</label>
+        <div class="single-checkbox">
+            {{ book_form.is_available }}
+        </div>
+        {% if book_form.is_available.errors %}
+            <div class="error-text">{{ book_form.is_available.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <!-- level -->
+    <div class="form-group">
+        <label for="{{ book_form.level.id_for_label }}">{{ book_form.level.label }}:</label>
+        {{ book_form.level }}
+        {% if book_form.level.errors %}
+            <div class="error-text">{{ book_form.level.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <!-- author -->
+    <div class="form-group">
+        <label for="{{ book_form.author.id_for_label }}">{{ book_form.author.label }}:</label>
+        {{ book_form.author }}
+        {% if book_form.author.errors %}
+            <div class="error-text">{{ book_form.author.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <!-- categories -->
+    <div class="form-group">
+        <label>{{ book_form.categories.label }}:</label>
+        <div class="checkbox-group">
+            {{ book_form.categories }}
+        </div>
+        {% if book_form.categories.errors %}
+            <div class="error-text">{{ book_form.categories.errors }}</div>
+        {% endif %}
+    </div>
+
+    <hr>
+    <h3>Book Detail</h3>
+    
+    <!-- isbn -->
+    <div class="form-group">
+        <label for="{{ detail_form.isbn.id_for_label }}">{{ detail_form.isbn.label }}:</label>
+        {{ detail_form.isbn }}
+        {% if detail_form.isbn.errors %}
+            <div class="error-text">{{ detail_form.isbn.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <!-- pages -->
+    <div class="form-group">
+        <label for="{{ detail_form.pages.id_for_label }}">{{ detail_form.pages.label }}:</label>
+        {{ detail_form.pages }}
+        {% if detail_form.pages.errors %}
+            <div class="error-text">{{ detail_form.pages.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <!-- summary -->
+    <div class="form-group">
+        <label for="{{ detail_form.summary.id_for_label }}">{{ detail_form.summary.label }}:</label>
+        {{ detail_form.summary }}
+        {% if detail_form.summary.errors %}
+            <div class="error-text">{{ detail_form.summary.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <!-- submit -->
+    <div class="card-actions">
+        <button type="submit" class="btn">{{ submit_label }}</button>
+        {% if book %}
+            <a class="btn btn-secondary" href="{% url 'book_detail' book.id %}">Cancel</a>
+        {% endif %}
+    </div>
+</form>
+{% endblock %}
